@@ -1,0 +1,39 @@
+1.Đưa ra những đất nước chuẩn bị sự kiện Industrial Components & Subcontracting Vietnam Hanoi vào tháng Nov
+PREFIX event: <http://shadow.org/event/>
+PREFIX relationship: <http://shadow.org/relationship/>
+PREFIX country: <http://shadow.org/country/>
+PREFIX time: <http://shadow.org/time/>
+	SELECT ?object
+	WHERE {
+    ?event event:has_Label "Industrial Components & Subcontracting Vietnam Hanoi".
+	?event relationship:organization ?country.
+    ?country country:has_Label ?object.
+    ?event relationship:take_Place_On ?time.
+    ?time time:has_Label ?date.
+    FILTER (regex(?date,"Nov"))
+}
+2. Đưa ra những người chuẩn bị sự kiện Vietbuild Home diễn ra ở Italy hoặc Indonesia
+PREFIX person: <http://shadow.org/person/>
+PREFIX relationship: <http://shadow.org/relationship/>
+PREFIX event: <http://shadow.org/event/>
+PREFIX location: <http://shadow.org/location/>
+	SELECT ?object
+	WHERE {
+    ?person person:has_Label ?object.
+    ?person relationship:prepare ?event .
+    ?event event:has_Label "Vietbuild Home" .
+    ?event relationship:take_Place_Of ?location.
+    ?location location:has_Label ?loca.
+    FILTER (regex(?loca,"Italy")||regex(?loca,"Indonesia"))
+}
+3. Đưa ra những người là Assistant Professor đến thăm Ấn Độ
+PREFIX person: <http://shadow.org/person/>
+PREFIX relationship: <http://shadow.org/relationship/>
+PREFIX country: <http://shadow.org/country/>
+	SELECT ?object
+	WHERE {
+     ?person person:has_Label ?object.
+     ?person person:has_Job "Assistant Professor".
+     ?person relationship:visit ?country .
+     ?country country:has_Label "Ấn Độ". 
+}

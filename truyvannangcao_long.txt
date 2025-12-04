@@ -1,0 +1,66 @@
+___truy van 1____
+PREFIX person: <http://shadow.org/person/>
+PREFIX relationship: <http://shadow.org/relationship/>
+PREFIX time: <http://shadow.org/time/>
+PREFIX event: <http://shadow.org/event/>
+SELECT ?object
+WHERE {
+	?event relationship:invite ?person.
+	?person person:has_Label ?object.
+    ?person person:has_Job "VP Accounting".
+	?event relationship:on ?time.
+    ?event event:has_Label "Begin Edu Fair- Hanoi (Autumn  Edition)".
+    ?time time:has_Label "Nov. 4, 1991".
+}
+
+____prefix____
+PREFIX person: <http://shadow.org/person/>
+PREFIX relationship: <http://shadow.org/relationship/>
+PREFIX time: <http://shadow.org/time/>
+PREFIX event: <http://shadow.org/event/>
+
+__oop5_______
+INSERT {
+	person:person1  person:has_Job "VP Accounting";
+       			person:has_Label "Paul Larsen".
+}
+WHERE {
+	person:person1 ?p ?label.
+}
+INSERT {
+	event:event2 relationship:invite person:person1;
+	       		relationship:on time:time3;
+    	       		event:has_Label "Begin Edu Fair- Hanoi (Autumn  Edition)".
+}
+WHERE {
+	event:event2 ?p ?label.
+}
+INSERT {
+	time:time3 time:has_Label "Nov. 4, 1991".
+}
+WHERE {
+	time:time3 ?p ?label.
+}
+-----oop4------
+INSERT {
+	person:person1  person:has_Job "VP Accounting";
+       			person:has_Label "Stephen Winters".
+}
+WHERE {
+	person:person1 ?p ?label.
+}
+INSERT {
+	event:event2 relationship:invite person:person1;
+	       		relationship:on time:time3;
+    	       		event:has_Label "Begin Edu Fair- Hanoi (Autumn  Edition)".
+}
+WHERE {
+	event:event2 ?p ?label.
+}
+INSERT {
+	time:time3 time:has_Label "Nov. 4, 1991".
+}
+WHERE {
+	time:time3 ?p ?label.
+}
+    

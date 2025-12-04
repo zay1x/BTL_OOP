@@ -1,0 +1,31 @@
+﻿đưa ra time mà Jamari Whitney đầu tư vào đất nước mà đất nước đó bắt đầu có điện ?.
+
+PREFIX person: <http://shadow.org/person/>
+PREFIX country: <http://shadow.org/country/>
+PREFIX time: <http://shadow.org/time/>
+PREFIX relationship: <http://shadow.org/relationship/>
+
+SELECT *
+WHERE {
+    ?time time:has_Label ?object.
+    ?subject person:has_Job "Research Assistant II".
+    ?subject relationship:invest ?country.
+    ?country relationship:have_Electricity ?time.
+    
+}
+người được event "VietFood" với mô tả "8 năm tổ chức một lần "  mời tham gia đã học ở nơi có mô tả như nào.
+
+PREFIX person: <http://shadow.org/person/>
+PREFIX event: <http://shadow.org/event/>
+PREFIX relationship: <http://shadow.org/relationship/>
+PREFIX country: <http://shadow.org/country/>
+PREFIX location: <http://shadow.org/location/>
+
+SELECT *
+WHERE {
+    ?location location:has_Description ?object.
+    ?subject event:has_Label "VietFood".
+  	?subject event:has_Description "8 năm tổ chức môt lần".
+    ?subject relationship:welcome ?person.
+    ?person relationship:study ?location.
+    
